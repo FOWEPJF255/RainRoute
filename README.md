@@ -1,5 +1,7 @@
 # RainRoute
 
+[![Offline Tests](https://github.com/FOWEPJF255/RainRoute/actions/workflows/offline-checks.yml/badge.svg)](https://github.com/FOWEPJF255/RainRoute/actions/workflows/offline-checks.yml)
+
 RainRoute is a cultural discovery and feasibility-screening agent. Its live experience resolves a public cultural seed, requests real Qloo place insights, presents an inspectable candidate shortlist, and identifies the operational facts that still need verification. A separate planning sandbox demonstrates how hard constraints change a three-stop route during rain, delay, closure, budget, and finish-time disruptions.
 
 **Status:** Live cultural discovery calls Qloo on the server. The planning sandbox uses synthetic venues and operational facts and does not call Qloo. Neither experience claims a verified real-world itinerary: Qloo affinity and provider metadata do not establish current opening status, actual cost, indoor access, walking time, or weather suitability.
@@ -28,6 +30,10 @@ Open `http://127.0.0.1:3000/live.html` for live discovery, or `/` for the synthe
 - `POST /api/plan` with `{"mode":"demo","scenario":{"theme":0,"rain":true,"delay":0,"budget":100,"end":1020,"closed":null}}` runs the demo agent graph.
 - `GET /api/entity-search?q=...` and `GET /api/insights?entityId=...` use Qloo when a private `QLOO_API_KEY` environment variable is configured.
 - `POST /api/plan` with `mode=live` can discover Qloo place candidates, then returns `VENUE_FACTS_UNVERIFIED` until hours, prices, walking time, and weather have trustworthy independent sources. It never silently substitutes demo facts.
+
+Live discovery requires a matching seed name and a usable entity ID. Unmatched search results return `SEED_NOT_FOUND` before place insights are requested.
+
+The local `POST /api/discover` and `POST /api/plan` endpoints require a JSON object body. Demo planning uses the default scenario when `scenario` is omitted. In demo mode, an explicit `scenario` must be a JSON object.
 
 The Qloo key stays on the server. When an official key is issued, put `QLOO_API_KEY=...` in a local `.env` copied from `.env.example`, or provide it as a process environment variable. `.env` is Git-ignored. Run `npm run verify:qloo` to perform a private live search followed by a place-insights request; it prints only status, timestamp, endpoint host, and result counts, never the key or raw Qloo response. This verifies API access, **not** real-world itinerary feasibility. Do not commit the key, put it in a URL, or expose it to the browser. The direct HTTP adapter pins its destination to `https://hackathon.api.qloo.com`.
 
