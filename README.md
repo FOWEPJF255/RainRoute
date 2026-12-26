@@ -1,6 +1,8 @@
 # RainRoute
 
 [![Offline Tests](https://github.com/FOWEPJF255/RainRoute/actions/workflows/offline-checks.yml/badge.svg)](https://github.com/FOWEPJF255/RainRoute/actions/workflows/offline-checks.yml)
+[![Release](https://img.shields.io/github/v/release/FOWEPJF255/RainRoute)](https://github.com/FOWEPJF255/RainRoute/releases/latest)
+[![Live Sandbox](https://img.shields.io/badge/sandbox-GitHub%20Pages-0ea5e9)](https://fowepjf255.github.io/RainRoute/)
 
 RainRoute is a cultural discovery and feasibility-screening agent. Its live experience resolves a public cultural seed, requests real Qloo place insights, presents an inspectable candidate shortlist, and identifies the operational facts that still need verification. A separate planning sandbox demonstrates how hard constraints change a three-stop route during rain, delay, closure, budget, and finish-time disruptions.
 
