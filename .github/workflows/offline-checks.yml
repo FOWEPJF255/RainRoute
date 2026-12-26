@@ -30,3 +30,6 @@ jobs:
 
       - name: Run offline test suite
         run: npm test
+
+      - name: Verify static GitHub Pages bundle sync
+        run: npm run check:static
